@@ -1,0 +1,145 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Give all you need | Deluxe Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="promo-strip">
+    <span class="promo-tag">New Drop</span>
+    <span>67 curated tech &amp; lifestyle items</span>
+    <span class="promo-sep">•</span>
+    <span>Free express shipping over $150</span>
+  </div>
+
+  <nav class="glass-nav">
+    <div class="glass-nav-inner">
+      <a class="brand-mark" href="#">
+        <span class="brand-dot"></span>
+        <span>SHOP STUDIO</span>
+      </a>
+      <div class="nav-chips">
+        <span class="nav-chip">✦ Verified Reviews</span>
+        <span class="nav-chip">⚡ Instant Filter</span>
+        <span class="nav-chip">🛡️ 2-Yr Warranty</span>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="favFilterBtn" type="button">
+          <span>♥ Saved</span>
+          <span class="cart-count-bubble" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="openCartBtn" type="button">
+          <span>🛒 Cart</span>
+          <span class="cart-count-bubble" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero"><span>Shop</span></header>
+
+  <div class="topbar">
+    <div class="heading-group">
+      <h1>Give all you need</h1>
+      <p class="subtitle">Explore watches, audio gear, phones, cameras &amp; smart accessories</p>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input class="search" id="search" type="text" placeholder="Search products..." />
+      <button class="clear-search" id="clearSearch" type="button" title="Clear search">✕</button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="side-card">
+        <div class="side-title">Category</div>
+        <ul class="cat-list" id="categories"></ul>
+      </div>
+
+      <div class="side-card">
+        <div class="side-title">Max price</div>
+        <div class="price-row">
+          <span>$0</span>
+          <span class="price-tag" id="maxPriceLabel">$900</span>
+        </div>
+        <div class="range-wrap">
+          <input id="maxPrice" type="range" min="0" max="900" step="10" value="900" />
+        </div>
+        <div class="budget-meter">
+          <div class="budget-meter-fill" id="budgetMeterFill"></div>
+        </div>
+        <button class="reset-btn" id="resetFilters" type="button">Reset all filters</button>
+      </div>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <div class="showing" id="showing"></div>
+        <div class="toolbar-actions">
+          <select id="sort">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Shop Studio • Crafted with HTML, CSS &amp; JavaScript • 67 Products Catalog
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" type="button">✕</button>
+      <div class="modal-img">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-cat" id="modalCat"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="rating" id="modalRating" style="margin-top: 6px;"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+        </div>
+        <div class="modal-price-row">
+          <div class="modal-price" id="modalPrice"></div>
+          <button class="btn btn-view" id="modalAddBtn" type="button" style="padding: 10px 18px;">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span>Your Shopping Cart</span>
+        <button class="icon-btn" id="closeDrawer" type="button" style="padding: 5px 10px;">✕</button>
+      </div>
+      <div class="drawer-items" id="drawerItems"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Total</span>
+          <span id="drawerTotal">$0</span>
+        </div>
+        <button class="btn btn-view" id="checkoutBtn" type="button" style="width: 100%; padding: 12px;">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
